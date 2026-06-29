@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YS Foods - Aahar Samridhi | Marketplace & Portal</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --brand-bright: #FF4D00; /* Vibrant, appetizing bright orange-red for YS Foods */
+            --primary: #8B2635;
+            --secondary: #D4AF37;
+            --dark: #1A202C;
+            --light: #FDFBF7;
+            --bg-body: #F4F6F9;
+            --text-main: #1A202C;
+            --border-color: #E2E8F0;
+            --font-heading: 'Marcellus', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --success-color: #38A169;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Premium Navigation Bar */
+        header {
+            background-color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--brand-bright);
+            letter-spacing: 1px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .logo span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #FFFFFF;
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            gap: 0.3rem;
+            align-items: center;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.6rem 1rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            color: var(--brand-bright);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Notification Badges for Cart & Wishlist */
+        .badge {
+            background-color: var(--brand-bright);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 50px;
+            font-weight: 700;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .view-panel {
+            display: none;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        /* Promotional Graphics Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, #2C3E50, #1A202C);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .promo-banner h2 { 
+            font-family: var(--font-heading);
+            font-size: 3rem; 
+            color: var(--brand-bright);
+            margin-bottom: 0.2rem;
+        }
+
+        .promo-banner .sub-heading {
+            font-family: var(--font-body);
+            color: var(--secondary);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Categories Pill Layout */
+        .category-filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-pill {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--brand-bright);
+            color: white;
+            border-color: var(--brand-bright);
+        }
+
+        /* Product Grid Framework */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .wishlist-heart-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            color: #CCD6DD;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .wishlist-heart-btn.active {
+            color: #E0245E;
+        }
+
+        .prod-img {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .img-vermicelli { background: linear-gradient(135deg, #e0d5c1, #c4b396); }
+        .img-turmeric { background: linear-gradient(135deg, #f39c12, #f1c40f); }
+        .img-chili { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+        .img-garam { background: linear-gradient(135deg, #d35400, #a04000); }
+
+        .prod-details { 
+            padding: 1.5rem; 
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .prod-price { 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            color: var(--primary); 
+            margin: 0.5rem 0; 
+        }
+
+        /* Buttons setup */
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-buy { background-color: var(--brand-bright); color: white; width: 100%; }
+        .btn-buy:hover { background-color: #e04300; }
+        .btn-primary { background-color: #2B6CB0; color: white; }
+        .btn-primary:hover { background-color: #2C5282; }
+        .btn-secondary { background-color: #E2E8F0; color: #4A5568; }
+        .btn-secondary:hover { background-color: #CBD5E0; }
+        .btn-danger { background-color: #E53E3E; color: white; padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+        .btn-danger:hover { background-color: #C53030; }
+        .btn-success { background-color: var(--success-color); color: white; }
+        .btn-success:hover { background-color: #2F855A; }
+
+        /* Shopping Table Layout Formats */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .summary-table th, .summary-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-table th {
+            background-color: #EDF2F7;
+            font-weight: 700;
+        }
+
+        /* Professional Cards Formats (Stacked vertically) */
+        .profile-container, .panel-card-box {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background-color: #FFFFFF;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2B6CB0;
+        }
+
+        .form-group input:disabled, .form-group select:disabled {
+            background-color: #EDF2F7;
+            color: #718096;
+            cursor: not-allowed;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234A5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+
+        /* Checkout Gateway Specific Blocks */
+        .checkout-step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background: #EDF2F7;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+        }
+
+        .step-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+
+        .step-label.active {
+            color: var(--brand-bright);
+        }
+
+        .payment-option-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: #F8FAFC;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .payment-option-card:hover {
+            border-color: #CBD5E0;
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+        }
+
+        .payment-body-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border-color);
+            display: none;
+        }
+
+        .upi-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .upi-app-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .upi-app-btn:hover {
+            border-color: var(--brand-bright);
+            background: #FFF5F5;
+        }
+
+        /* Order Complete Interfaces Header */
+        .success-interface {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .success-interface .emoji-gaze {
+            font-size: 5.5rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Modals and Toasts */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .otp-modal-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .toast-success {
+            display: none;
+            background-color: #38A169;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .empty-notice {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: #718096;
+        }
+
+        .empty-notice i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #CBD5E0;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: #A0AEC0;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-top: auto;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--brand-bright);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navbar Layout Header -->
+    <header>
+        <div class="navbar">
+            <div class="logo" onclick="switchTab('home')">
+                <h1>YS FOODS</h1>
+                <span>Aahar Samridhi</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="tab-btn active" id="tab-home" onclick="switchTab('home')">
+                    <i class="fa-solid fa-house"></i> Home
+                </button>
+                <button class="tab-btn" id="tab-wishlist" onclick="switchTab('wishlist')">
+                    <i class="fa-solid fa-heart"></i> Wishlist <span class="badge" id="badge-wishlist">0</span>
+                </button>
+                <button class="tab-btn" id="tab-cart" onclick="switchTab('cart')">
+                    <i class="fa-solid fa-cart-shopping"></i> Cart <span class="badge" id="badge-cart">0</span>
+                </button>
+                <button class="tab-btn" id="tab-profile" onclick="switchTab('profile')">
+                    <i class="fa-solid fa-user-gear"></i> My Profile
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="actionToast" class="toast-success">Changes saved securely via Phone OTP authentication!</div>
+
+        <!-- PANEL 1: HOME PANEL -->
+        <div id="panel-home" class="view-panel active">
+            <div class="promo-banner">
+                <h2>YS Foods</h2>
+                <div class="sub-heading">Aahar Samridhi</div>
+                <p>Nourishing lives and bringing wholesome prosperity with premium ingredients and traditional Indian care.</p>
+            </div>
+
+            <div class="category-filter-bar">
+                <span style="font-weight: 700; color: var(--dark);"><i class="fa-solid fa-filter"></i> Category Filter:</span>
+                <div class="filter-pill active" id="pill-all" onclick="filterCatalog('All')">All Products</div>
+                <div class="filter-pill" id="pill-staples" onclick="filterCatalog('Staples')">Staples</div>
+                <div class="filter-pill" id="pill-spices" onclick="filterCatalog('Spices')">Spices</div>
+            </div>
+
+            <div class="product-grid" id="products-assembly-area"></div>
+        </div>
+
+        <!-- PANEL 2: WISHLIST VIEW -->
+        <div id="panel-wishlist" class="view-panel">
+            <div class="panel-card-box" style="max-width: 900px;">
+                <h2 style="margin-bottom: 1.5rem; font-family: var(--font-body);"><i class="fa-solid fa-heart" style="color:#E0245E;"></i> My Wishlist Items</h2>
+                <div id="wishlist-display-grid" class="product-grid"></div>
+            </div>
+        </div>
+
+        <!-- PANEL 3: SHOPPING CART VIEW -->
+        <div id="panel-cart" class="view-panel">
+            <div class="panel-card-box" style="max-width: 900px;">
+                <h2 style="margin-bottom: 1.5rem; font-family: var(--font-body);"><i class="fa-solid fa-basket-shopping" style="color:var(--brand-bright);"></i> Shopping Cart Details</h2>
+                <div id="cart-table-wrapper"></div>
+            </div>
+        </div>
+
+        <!-- PANEL 4: CHECKOUT PIPELINE GATEWAY -->
+        <div id="panel-checkout" class="view-panel">
+            <div class="panel-card-box" style="max-width: 700px;">
+                <div class="checkout-step-indicator">
+                    <span class="step-label active" id="lbl-step-address"><i class="fa-solid fa-truck-ramp-box"></i> 1. Delivery Details</span>
+                    <span class="step-label" id="lbl-step-payment"><i class="fa-solid fa-credit-card"></i> 2. Secure Payment</span>
+                    <span class="step-label" id="lbl-step-complete"><i class="fa-solid fa-circle-check"></i> 3. Confirmed</span>
+                </div>
+
+                <!-- SUBSTAGE A: DELIVERY ADDRESS VERIFICATION FORM -->
+                <div id="checkout-address-block">
+                    <h3 style="margin-bottom: 1.25rem;">Confirm Shipping Address & Phone</h3>
+                    
+                    <div class="form-group">
+                        <label>Recipient Customer Name</label>
+                        <input type="text" id="chkName" value="Nupur Sonawane">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone Number</label>
+                        <input type="tel" id="chkPhone" value="9876543210">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery House Address / Street Details</label>
+                        <input type="text" id="chkAddress" value="Plot No. 12, Near Gram Panchayat Office">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <select id="chkState" onchange="syncCheckoutDistricts()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>District / City</label>
+                        <select id="chkCity"></select>
+                    </div>
+
+                    <button type="button" class="btn btn-buy" style="margin-top: 1rem;" onclick="advanceToPaymentStage()">
+                        Confirm Details & Proceed to Payment <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- SUBSTAGE B: PAYMENT MODALITY SELECTOR FORM -->
+                <div id="checkout-payment-block" style="display: none;">
+                    <h3 style="margin-bottom: 0.5rem;">Select Payment Method</h3>
+                    <p style="font-size: 0.9rem; color:#718096; margin-bottom: 1.5rem;">Payable Total Amount: <strong style="color:var(--primary);" id="chkPayableAmountText">₹0</strong></p>
+
+                    <!-- COD BLOCK -->
+                    <div class="payment-option-card" onclick="togglePaymentSection('cod')">
+                        <div class="payment-header">
+                            <input type="radio" name="payMethod" id="rad-cod" value="COD" checked>
+                            <label for="rad-cod" style="cursor:pointer;"><i class="fa-solid fa-hand-holding-dollar"></i> Cash On Delivery (COD)</label>
+                        </div>
+                    </div>
+
+                    <!-- CARDS DEBIT CREDIT INTERFACE -->
+                    <div class="payment-option-card" onclick="togglePaymentSection('card')">
+                        <div class="payment-header">
+                            <input type="radio" name="payMethod" id="rad-card" value="CARD">
+                            <label for="rad-card" style="cursor:pointer;"><i class="fa-solid fa-credit-card"></i> Credit / Debit / Net Banking Card</label>
+                        </div>
+                        <div class="payment-body-details" id="box-details-card">
+                            <div class="form-group">
+                                <label style="font-size:0.8rem;">Card Holder Name</label>
+                                <input type="text" placeholder="Name on card" onclick="event.stopPropagation()">
+                            </div>
+                            <div class="form-group">
+                                <label style="font-size:0.8rem;">Card Number Sequence</label>
+                                <input type="text" placeholder="1234 5678 9101 1121" maxlength="19" onclick="event.stopPropagation()">
+                            </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                                <div class="form-group">
+                                    <label style="font-size:0.8rem;">Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY" maxlength="5" onclick="event.stopPropagation()">
+                                </div>
+                                <div class="form-group">
+                                    <label style="font-size:0.8rem;">CVV Code</label>
+                                    <input type="password" placeholder="***" maxlength="3" onclick="event.stopPropagation()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI DIGITAL WALLETS INTERFACE -->
+                    <div class="payment-option-card" onclick="togglePaymentSection('upi')">
+                        <div class="payment-header">
+                            <input type="radio" name="payMethod" id="rad-upi" value="UPI">
+                            <label for="rad-upi" style="cursor:pointer;"><i class="fa-solid fa-mobile-screen-button"></i> Unified UPI Payments Interface</label>
+                        </div>
+                        <div class="payment-body-details" id="box-details-upi">
+                            <p style="font-size:0.8rem; color:#718096; margin-bottom:0.5rem;">Select your matching installed device wallet application node:</p>
+                            <div class="upi-apps-grid">
+                                <div class="upi-app-btn" onclick="executeUpiPaymentSimulation('Google Pay (GPay)', event)">
+                                    <i class="fa-brands fa-google-pay" style="font-size:1.8rem; color:#4285F4;"></i> GPay
+                                </div>
+                                <div class="upi-app-btn" onclick="executeUpiPaymentSimulation('PhonePe', event)">
+                                    <i class="fa-solid fa-wallet" style="font-size:1.4rem; color:#5f259f;"></i> PhonePe
+                                </div>
+                                <div class="upi-app-btn" onclick="executeUpiPaymentSimulation('Paytm', event)">
+                                    <i class="fa-solid fa-money-bill-wave" style="font-size:1.4rem; color:#00baf2;"></i> Paytm
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-success" style="width:100%; margin-top:1.5rem; padding:0.9rem;" id="paymentSubmitBtn" onclick="finalizeOrderPlacement()">
+                        <i class="fa-solid fa-lock"></i> Authorize & Confirm Order Placement
+                    </button>
+                </div>
+
+                <!-- SUBSTAGE C: HAPPY ORDER CONFIRMATION SCREEN MAPS SUCCESS -->
+                <div id="checkout-success-block" style="display: none;">
+                    <div class="success-interface">
+                        <div class="emoji-gaze">🎉🥳</div>
+                        <h2 style="color:var(--success-color); border-bottom:none; margin-bottom:0.5rem;">Order Placed Successfully!</h2>
+                        <p style="color:#4A5568; max-width:500px; margin:0 auto 2rem;">
+                            Your organic inventory choices have been successfully synchronized. A receipt trace sequence sheet was forwarded directly to your customer phone number.
+                        </p>
+                        <button type="button" class="btn btn-primary" onclick="switchTab('home')">
+                            <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PANEL 5: CUSTOMER PROFILE MANAGEMENT -->
+        <div id="panel-profile" class="view-panel">
+            <div class="profile-container">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem; font-family: var(--font-body);">Customer Delivery Profile</h2>
+                
+                <form id="profileDetailsForm" onsubmit="triggerProfileOtpChallenge(event)">
+                    <div class="form-group">
+                        <label for="profName">Full Name</label>
+                        <input type="text" id="profName" value="Nupur Sonawane" disabled required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profEmail">Registered Email ID</label>
+                        <input type="email" id="profEmail" value="nupur.sonawane@bfsi.manipal.edu" disabled required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profPhone">Customer Phone Number</label>
+                        <input type="tel" id="profPhone" value="9876543210" disabled required pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="profAddress">Flat, House No., Building, Street Line</label>
+                        <input type="text" id="profAddress" value="Plot No. 12, Near Gram Panchayat Office" disabled required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profState">State</label>
+                        <select id="profState" disabled required onchange="populateDistrictsDropdown('profState', 'profCity')"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profCity">District / City</label>
+                        <select id="profCity" disabled required></select>
+                    </div>
+
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button type="button" id="editTriggerBtn" class="btn btn-secondary" onclick="allowProfileModification()">Edit Fields</button>
+                        <button type="submit" id="saveTriggerBtn" class="btn btn-primary" style="display: none; background-color: var(--brand-bright);">Verify & Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLIENT PHONE OTP DIALOG OVERLAY -->
+    <div class="modal-overlay" id="otpSecurityGateway">
+        <div class="otp-modal-box">
+            <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-comment-sms" style="color: var(--brand-bright);"></i> SMS Verification Gateway</h3>
+            <p style="font-size: 0.9rem; color: #4A5568; margin-bottom: 1.5rem;">
+                A secure 4-digit code has been sent directly to the customer's phone device: <strong id="phoneMaskLabel" style="color:#2B6CB0;"></strong>.
+            </p>
+            <div class="form-group">
+                <input type="text" id="smsInputVerifyCode" placeholder="Enter OTP Token" maxlength="4" style="text-align: center; font-size: 1.3rem; letter-spacing: 6px; font-weight: bold;">
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+                <button type="button" class="btn btn-primary" onclick="verifyOtpAndCommitData()">Verify & Save</button>
+                <button type="button" class="btn btn-secondary" onclick="abortOtpChallenge()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP REDIRECTION SIMULATION INTERFACE SCREEN OVERLAY -->
+    <div class="modal-overlay" id="upiAppRedirectionModal">
+        <div class="otp-modal-box" style="padding: 3rem 2rem;">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size: 3.5rem; color: var(--brand-bright); margin-bottom: 1.5rem;"></i>
+            <h3 id="upiRedirectTargetTitle">Redirecting to UPI Secure Node App...</h3>
+            <p style="font-size: 0.9rem; color: #718096; margin-top: 0.5rem;">
+                Launching application link handles. Please authorize the payment within the app interface. You will be redirected back to YS Foods automatically once complete.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 YS Foods - Aahar Samridhi. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Inventory Collection
+        const MARKET_PRODUCTS = [
+            { id: 1, name: "Premium Rice Vermicelli", category: "Staples", price: 65, icon: "fa-bowl-rice", imgClass: "img-vermicelli", desc: "Non-sticky, quick-cooking rice vermicelli matching traditional recipes." },
+            { id: 2, name: "Pure Turmeric Powder", category: "Spices", price: 45, icon: "fa-mortar-pestle", imgClass: "img-turmeric", desc: "Vibrant golden hues holding dense natural curcumin values." },
+            { id: 3, name: "Fiery Chili Powder", category: "Spices", price: 50, icon: "fa-pepper-hot", imgClass: "img-chili", desc: "Finely milled choice red hot chilies delivering rich color." },
+            { id: 4, name: "Aromatic Garam Masala", category: "Spices", price: 60, icon: "fa-seedling", imgClass: "img-garam", desc: "Exquisite artisanal slow-roasted ground whole spice blend." }
+        ];
+
+        // Comprehensive All-India States & Complete List of All Districts mapping database
+        const indianDistrictsDatabase = {
+            "Andhra Pradesh": ["Anantapur", "Chittoor", "East Godavari", "Guntur", "Krishna", "Kurnool", "Prakasam", "Nellore", "Srikakulam", "Visakhapatnam", "Vizianagaram", "West Godavari", "YSR Kadapa"],
+            "Arunachal Pradesh": ["Tawang", "West Kameng", "East Kameng", "Papum Pare", "Kurung Kumey", "Kra Daadi", "Lower Subansiri", "Upper Subansiri", "West Siang", "East Siang", "Siang", "Upper Siang", "Lower Siang", "Lower Dibang Valley", "Dibang Valley", "Anjaw", "Lohit", "Namsai", "Changlang", "Tirap", "Longding"],
+            "Assam": ["Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup Metropolitan", "Kamrup", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tinsukia", "Udalguri", "West Karbi Anglong"],
+            "Bihar": ["Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar", "Darbhanga", "East Champaran", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger", "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"],
+            "Chandigarh": ["Chandigarh"],
+            "Chhattisgarh": ["Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur", "Bilaspur", "Dantewada", "Dhamtari", "Durg", "Gariaband", "Janijgir-Champa", "Jashpur", "Kabirdham", "Kanker", "Kondagaon", "Korba", "Koriya", "Mahasamund", "Mungeli", "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sukma", "Surajpur", "Surguja"],
+            "Dadra and Nagar Haveli and Daman and Diu": ["Dadra & Nagar Haveli", "Daman", "Diu"],
+            "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "North East Delhi", "North West Delhi", "Shahdara", "South Delhi", "South East Delhi", "South West Delhi", "West Delhi"],
+            "Goa": ["North Goa", "South Goa"],
+            "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha", "Bharuch", "Bhavnagar", "Botad", "Chhota Udepur", "Dahod", "Dang", "Devbhoomi Dwarka", "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kutch", "Kheda", "Mahisagar", "Mehsana", "Morbi", "Narmada", "Navsari", "Panchmahal", "Patan", "Porbandar", "Rajkot", "Sabarkantha", "Surat", "Surendranagar", "Tapi", "Vadodara", "Valsad"],
+            "Haryana": ["Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Nuh", "Palwal", "Panchkula", "Panipat", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
+            "Himachal Pradesh": ["Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu", "Lahaul & Spiti", "Mandi", "Shimla", "Sirmaur", "Solan", "Una"],
+            "Jammu and Kashmir": ["Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal", "Jammu", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Mamba", "Poonch", "Pulwama", "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur"],
+            "Jharkhand": ["Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum", "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribagh", "Jamtara", "Khunti", "Koderma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi", "Sahibganj", "Seraikela Kharsawan", "Simdega", "West Singhbhum"],
+            "Karnataka": ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru", "Chitradurga", "Dakshina Kannada", "Davanagere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru", "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi", "Uttara Kannada", "Vijayapura", "Yadgir"],
+            "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
+            "Ladakh": ["Kargil", "Leh"],
+            "Madhya Pradesh": ["Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh", "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Hoshangabad", "Indore", "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Mandla", "Mandsaur", "Morena", "Narsinghpur", "Neemuch", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur", "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha"],
+            "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
+            "Manipur": ["Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West", "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl", "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul"],
+            "Meghalaya": ["East Garo Hills", "East Jaintia Hills", "East Khasi Hills", "North Garo Hills", "Ri Bhoi", "South Garo Hills", "South West Garo Hills", "South West Khasi Hills", "West Garo Hills", "West Jaintia Hills", "West Khasi Hills"],
+            "Mizoram": ["Aizawl", "Champhai", "Kolasib", "Lawngtlai", "Lunglei", "Mamit", "Saiha", "Serchhip"],
+            "Nagaland": ["Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung", "Mon", "Peren", "Phek", "Tuensang", "Wokha", "Zunheboto"],
+            "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar", "Khordha", "Koraput", "Malkangiri", "Mayurbhanbj", "Nabarangpur", "Nayagarh", "Nuapada", "Pur", "Rayagada", "Sambalpur", "Subarnapur", "Sundargarh"],
+            "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"],
+            "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Mansa", "Moga", "Muktsar", "Pathankot", "Patiala", "Rupnagar", "Sahibzada Ajit Singh Nagar", "Sangrur", "Shahid Bhagat Singh Nagar", "Sri Muktsar Sahib", "Tarn Taran"],
+            "Rajasthan": ["Ajmer", "Alwar", "Banswara", "Baran", "Barmer", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Dholpur", "Dungarpur", "Hanumangarh", "Jaipur", "Jodhpur", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Karoli", "Kota", "Nagaur", "Pali", "Pratapgarh", "Rajsamand", "Sawai Madhopur", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur"],
+            "Sikkim": ["East Sikkim", "North Sikkim", "South Sikkim", "West Sikkim"],
+            "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
+            "Telangana": ["Adilabad", "Bhadradri Kothagudem", "Hyderabad", "Jagtial", "Jangaon", "Jayashankar Bhupalpally", "Jogulamba Gadwal", "Kamareddy", "Karimnagar", "Khammam", "Kumuram Bheem", "Mahabubabad", "Mahabubnagar", "Mancherial", "Medak", "Medchal-Malkajgiri", "Mulugu", "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad", "Peddapalli", "Rajanna Sircilla", "Rangareddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Wanaparthy", "Warangal Rural", "Warangal Urban", "Yadadri Bhuvanagiri"],
+            "Tripura": ["Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala", "South Tripura", "Unakoti", "West Tripura"],
+            "Uttar Pradesh": ["Agra", "Aligarh", "Allahabad", "Ambedkar Nagar", "Amethi", "Amroha", "Auraiya", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly", "Basti", "Bhadohi", "Bijnor", "Budaun", "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah", "Faizabad", "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddha Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur", "Hardoi", "Hathras", "Jalaun", "Jaunpur", "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar", "Kasganj", "Kaushambi", "Kheri", "Kushinagar", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Raebareli", "Rampur", "Saharanpur", "Sambhal", "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"],
+            "Uttarakhand": ["Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar", "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"],
+            "West Bengal": ["Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Bardhaman", "Paschim Medinipur", "Purba Bardhaman", "Purba Medinipur", "Purulia", "South 24 Parganas", "Uttar Dinajpur"]
+        };
+
+        // Internal State Tracking
+        let appState = {
+            currentFilter: 'All',
+            activeProfileState: 'Maharashtra',
+            activeProfileDistrict: 'Jalgaon',
+            expectedPhoneOtpCode: null,
+            cart: [],
+            wishlist: []
+        };
+
+        window.onload = function() {
+            renderMarketplaceCatalog();
+            buildGlobalGeographies('profState', 'profCity');
+            updateGlobalBadges();
+        };
+
+        // Tabs Routing Engine
+        function switchTab(panelId) {
+            document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(`panel-${panelId}`).classList.add('active');
+            if(document.getElementById(`tab-${panelId}`)) {
+                document.getElementById(`tab-${panelId}`).classList.add('active');
+            }
+            
+            if(panelId === 'wishlist') renderWishlistPanel();
+            if(panelId === 'cart') renderCartPanel();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Marketplace Cards
+        function renderMarketplaceCatalog() {
+            const outputContainer = document.getElementById('products-assembly-area');
+            const targetScopeItems = appState.currentFilter === 'All' 
+                ? MARKET_PRODUCTS 
+                : MARKET_PRODUCTS.filter(p => p.category === appState.currentFilter);
+
+            outputContainer.innerHTML = targetScopeItems.map(item => {
+                const isWished = appState.wishlist.includes(item.id) ? 'active' : '';
+                return `
+                    <div class="product-card">
+                        <button class="wishlist-heart-btn ${isWished}" onclick="toggleWishlistItem(${item.id}, event)" title="Add to Wishlist">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                        <div class="prod-img ${item.imgClass}">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div class="prod-details">
+                            <span style="font-size:0.75rem; font-weight:700; color:var(--brand-bright); text-transform:uppercase;">${item.category}</span>
+                            <h4 style="margin: 0.3rem 0; font-size:1.25rem;">${item.name}</h4>
+                            <p style="font-size:0.85rem; color:#666; margin-bottom:1rem; min-height:40px;">${item.desc}</p>
+                            <div class="prod-price">₹${item.price}</div>
+                            <button class="btn btn-buy" onclick="addItemToCart(${item.id})">
+                                <i class="fa-solid fa-cart-plus"></i> Add To Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCatalog(categoryKey) {
+            appState.currentFilter = categoryKey;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            
+            if(categoryKey === 'All') document.getElementById('pill-all').classList.add('active');
+            if(categoryKey === 'Staples') document.getElementById('pill-staples').classList.add('active');
+            if(categoryKey === 'Spices') document.getElementById('pill-spices').classList.add('active');
+            
+            renderMarketplaceCatalog();
+        }
+
+        /* CART MODALITY FUNCTIONS */
+        function addItemToCart(productId) {
+            const existingMatch = appState.cart.find(item => item.id === productId);
+            if(existingMatch) {
+                existingMatch.quantity += 1;
+            } else {
+                appState.cart.push({ id: productId, quantity: 1 });
+            }
+            updateGlobalBadges();
+            alert("Product added to your cart successfully!");
+        }
+
+        function modifyCartQty(productId, adjustment) {
+            const match = appState.cart.find(item => item.id === productId);
+            if(match) {
+                match.quantity += adjustment;
+                if(match.quantity <= 0) {
+                    appState.cart = appState.cart.filter(item => item.id !== productId);
+                }
+                updateGlobalBadges();
+                renderCartPanel();
+            }
+        }
+
+        function removeCartRow(productId) {
+            appState.cart = appState.cart.filter(item => item.id !== productId);
+            updateGlobalBadges();
+            renderCartPanel();
+        }
+
+        function renderCartPanel() {
+            const container = document.getElementById('cart-table-wrapper');
+            if(appState.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-notice">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <p>Your shopping cart is currently empty. Browse the home page to add products!</p>
+                    </div>`;
+                return;
+            }
+
+            let computedTotal = 0;
+            let rowsHtml = appState.cart.map(cartItem => {
+                const product = MARKET_PRODUCTS.find(p => p.id === cartItem.id);
+                const subtotal = product.price * cartItem.quantity;
+                computedTotal += subtotal;
+
+                return `
+                    <tr>
+                        <td>
+                            <strong style="color:var(--dark);">${product.name}</strong><br>
+                            <span style="font-size:0.8rem; color:#718096;">Category: ${product.category}</span>
+                        </td>
+                        <td>₹${product.price}</td>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <button class="btn btn-secondary" style="padding:0.2rem 0.5rem;" onclick="modifyCartQty(${product.id}, -1)">-</button>
+                                <span style="font-weight:700; width:20px; text-align:center;">${cartItem.quantity}</span>
+                                <button class="btn btn-secondary" style="padding:0.2rem 0.5rem;" onclick="modifyCartQty(${product.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td style="font-weight:700; color:var(--primary);">₹${subtotal}</td>
+                        <td>
+                            <button class="btn btn-danger" onclick="removeCartRow(${product.id})"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Product Item</th>
+                            <th>Rate Price</th>
+                            <th>Quantity</th>
+                            <th>Total Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+                <div style="text-align: right; background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <h3 style="margin-bottom: 1rem;">Total Grand Billing Amount: <span style="color:var(--primary); font-size:1.6rem;">₹${computedTotal}</span></h3>
+                    <button class="btn btn-buy" style="width:auto; padding:0.75rem 2.5rem;" onclick="launchCheckoutFunnel(${computedTotal})">
+                        <i class="fa-solid fa-credit-card"></i> Proceed to Checkout
+                    </button>
+                </div>
+            `;
+        }
+
+        /* WISHLIST MODALITY FUNCTIONS */
+        function toggleWishlistItem(productId, event) {
+            if(event) event.stopPropagation();
+            if(appState.wishlist.includes(productId)) {
+                appState.wishlist = appState.wishlist.filter(id => id !== productId);
+            } else {
+                appState.wishlist.push(productId);
+            }
+            updateGlobalBadges();
+            renderMarketplaceCatalog();
+        }
+
+        function renderWishlistPanel() {
+            const container = document.getElementById('wishlist-display-grid');
+            if(appState.wishlist.length === 0) {
+                container.parentNode.innerHTML = `
+                    <h2 style="margin-bottom: 1.5rem; font-family: var(--font-body);"><i class="fa-solid fa-heart" style="color:#E0245E;"></i> My Wishlist Items</h2>
+                    <div class="empty-notice">
+                        <i class="fa-solid fa-heart-crack"></i>
+                        <p>Your wishlist is currently empty. Click the heart icons on products to add items here!</p>
+                    </div>`;
+                return;
+            }
+
+            const panelBox = container.parentNode;
+            panelBox.innerHTML = `
+                <h2 style="margin-bottom: 1.5rem; font-family: var(--font-body);"><i class="fa-solid fa-heart" style="color:#E0245E;"></i> My Wishlist Items</h2>
+                <div id="wishlist-display-grid" class="product-grid"></div>`;
+            
+            const activeGrid = document.getElementById('wishlist-display-grid');
+            appState.wishlist.forEach(wishedId => {
+                const item = MARKET_PRODUCTS.find(p => p.id === wishedId);
+                let elementCard = document.createElement('div');
+                elementCard.className = "product-card";
+                elementCard.innerHTML = `
+                    <button class="wishlist-heart-btn active" onclick="toggleWishlistItem(${item.id}, event); renderWishlistPanel();">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                    <div class="prod-img ${item.imgClass}">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <div class="prod-details">
+                        <span style="font-size:0.75rem; font-weight:700; color:var(--brand-bright); text-transform:uppercase;">${item.category}</span>
+                        <h4 style="margin: 0.3rem 0; font-size:1.25rem;">${item.name}</h4>
+                        <div class="prod-price">₹${item.price}</div>
+                        <button class="btn btn-buy" onclick="addItemToCart(${item.id})">
+                            <i class="fa-solid fa-cart-plus"></i> Add To Cart
+                        </button>
+                    </div>
+                `;
+                activeGrid.appendChild(elementCard);
+            });
+        }
+
+        function updateGlobalBadges() {
+            document.getElementById('badge-wishlist').innerText = appState.wishlist.length;
+            let totalCartQty = appState.cart.reduce((accumulator, item) => accumulator + item.quantity, 0);
+            document.getElementById('badge-cart').innerText = totalCartQty;
+        }
+
+        /* CHECKOUT FUNNEL STAGE MANAGEMENT OPERATIONS */
+        let checkoutCartValueTotal = 0;
+
+        function launchCheckoutFunnel(totalPrice) {
+            checkoutCartValueTotal = totalPrice;
+            switchTab('checkout');
+            
+            // Render sub-stages and reset flags
+            document.getElementById('checkout-address-block').style.display = 'block';
+            document.getElementById('checkout-payment-block').style.display = 'none';
+            document.getElementById('checkout-success-block').style.display = 'none';
+            
+            document.getElementById('lbl-step-address').className = 'step-label active';
+            document.getElementById('lbl-step-payment').className = 'step-label';
+            document.getElementById('lbl-step-complete').className = 'step-label';
+
+            // Mirror primary user fields data layout values 
+            document.getElementById('chkName').value = document.getElementById('profName').value;
+            document.getElementById('chkPhone').value = document.getElementById('profPhone').value;
+            document.getElementById('chkAddress').value = document.getElementById('profAddress').value;
+            
+            buildGlobalGeographies('chkState', 'chkCity');
+            document.getElementById('chkState').value = document.getElementById('profState').value;
+            syncCheckoutDistricts();
+            document.getElementById('chkCity').value = document.getElementById('profCity').value;
+        }
+
+        function advanceToPaymentStage() {
+            // Validate basic text configurations entry parameters arrays
+            if(!document.getElementById('chkPhone').value || !document.getElementById('chkAddress').value) {
+                alert("Please declare recipient verification contacts and street routing addresses.");
+                return;
+            }
+            document.getElementById('checkout-address-block').style.display = 'none';
+            document.getElementById('checkout-payment-block').style.display = 'block';
+            
+            document.getElementById('lbl-step-address').className = 'step-label';
+            document.getElementById('lbl-step-payment').className = 'step-label active';
+
+            document.getElementById('chkPayableAmountText').innerText = `₹${checkoutCartValueTotal}`;
+            togglePaymentSection('cod'); // Default view
+        }
+
+        function togglePaymentSection(type) {
+            document.getElementById('box-details-card').style.display = 'none';
+            document.getElementById('box-details-upi').style.display = 'none';
+            
+            if(type === 'cod') document.getElementById('rad-cod').checked = true;
+            if(type === 'card') {
+                document.getElementById('rad-card').checked = true;
+                document.getElementById('box-details-card').style.display = 'block';
+            }
+            if(type === 'upi') {
+                document.getElementById('rad-upi').checked = true;
+                document.getElementById('box-details-upi').style.display = 'block';
+            }
+        }
+
+        function executeUpiPaymentSimulation(appName, event) {
+            event.stopPropagation(); // Avoid triggering card closure toggles
+            document.getElementById('upiRedirectTargetTitle').innerText = `Redirecting to Secure ${appName} Gateway...`;
+            document.getElementById('upiAppRedirectionModal').style.display = 'flex';
+            
+            setTimeout(() => {
+                document.getElementById('upiAppRedirectionModal').style.display = 'none';
+                finalizeOrderPlacement();
+            }, 2500);
+        }
+
+        function finalizeOrderPlacement() {
+            // Flush elements cache out active cart tracking arrays
+            appState.cart = [];
+            updateGlobalBadges();
+
+            document.getElementById('checkout-payment-block').style.display = 'none';
+            document.getElementById('checkout-success-block').style.display = 'block';
+            document.getElementById('lbl-step-payment').className = 'step-label';
+            document.getElementById('lbl-step-complete').className = 'step-label active';
+        }
+
+        /* GEOGRAPHY SELECTION FORM DATA BUILDERS */
+        function buildGlobalGeographies(stateSelectorId, citySelectorId) {
+            const stateField = document.getElementById(stateSelectorId);
+            stateField.innerHTML = '';
+            for(let stateKey in indianDistrictsDatabase) {
+                let opt = document.createElement('option');
+                opt.value = stateKey;
+                opt.textContent = stateKey;
+                stateField.appendChild(opt);
+            }
+            stateField.value = appState.activeProfileState;
+            populateDistrictsDropdown(stateSelectorId, citySelectorId);
+        }
+
+        function populateDistrictsDropdown(stateSelectorId, citySelectorId) {
+            const targetedStateKey = document.getElementById(stateSelectorId).value;
+            const districtField = document.getElementById(citySelectorId);
+            
+            districtField.innerHTML = '<option value="">-- Choose Local District --</option>';
+            if(targetedStateKey && indianDistrictsDatabase[targetedStateKey]) {
+                indianDistrictsDatabase[targetedStateKey].forEach(districtName => {
+                    let opt = document.createElement('option');
+                    opt.value = districtName;
+                    opt.textContent = districtName;
+                    districtField.appendChild(opt);
+                });
+            }
+        }
+
+        function syncCheckoutDistricts() {
+            populateDistrictsDropdown('chkState', 'chkCity');
+        }
+
+        /* USER PROFILE INTERACTION MANAGEMENT FLAGS */
+        function allowProfileModification() {
+            document.querySelectorAll('#profileDetailsForm input, #profileDetailsForm select').forEach(input => {
+                input.disabled = false;
+            });
+            document.getElementById('editTriggerBtn').style.display = 'none';
+            document.getElementById('saveTriggerBtn').style.display = 'inline-block';
+        }
+
+        function triggerProfileOtpChallenge(event) {
+            event.preventDefault();
+            const rawPhoneNumValue = document.getElementById('profPhone').value.trim();
+            
+            appState.expectedPhoneOtpCode = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('phoneMaskLabel').innerText = "+91 " + rawPhoneNumValue;
+            
+            alert(`📱 [Customer Mobile Device Handset SMS Stream Notification]\n\nYS FOODS OTP Verification text trace details:\nSecurity Token Received: ${appState.expectedPhoneOtpCode}\n\nThis window simulates code execution hitting the customer text device directly.`);
+            document.getElementById('otpSecurityGateway').style.display = 'flex';
+        }
+
+        function abortOtpChallenge() {
+            document.getElementById('otpSecurityGateway').style.display = 'none';
+            document.getElementById('smsInputVerifyCode').value = '';
+        }
+
+        function verifyOtpAndCommitData() {
+            const userInputOtpVal = document.getElementById('smsInputVerifyCode').value.trim();
+            if(userInputOtpVal === appState.expectedPhoneOtpCode) {
+                document.querySelectorAll('#profileDetailsForm input, #profileDetailsForm select').forEach(input => {
+                    input.disabled = true;
+                });
+                
+                appState.activeProfileState = document.getElementById('profState').value;
+                appState.activeProfileDistrict = document.getElementById('profCity').value;
+
+                document.getElementById('editTriggerBtn').style.display = 'inline-block';
+                document.getElementById('saveTriggerBtn').style.display = 'none';
+                abortOtpChallenge();
+
+                const toast = document.getElementById('actionToast');
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 4000);
+            } else {
+                alert('❌ Invalid OTP token provided. Please double check your SMS simulation alert.');
+            }
+        }
+    </script>
+</body>
+</html>
